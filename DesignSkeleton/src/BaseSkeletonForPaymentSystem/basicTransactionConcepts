@@ -1,0 +1,37 @@
+
+
+1. PG integration (MerchantPaymentProcessingSkeleton)
+2. RazorPayPG
+3. Wallet design
+
+
+Funds transfer type :
+1.P2P- peer to peer - me to my friends : NPCI/UPI
+2.Merchant transfer : Using PG
+3. Wallet/Bank internal transfer
+
+Fund Transfer flow
+1.P2P
+NPCI behaves like gateway and settlement happen at the end of the day
+Bank1-user1 , Bank2-User2 ===> Bank1-user1-x , Bank2-user2+x ,Bank1 will pay to Bank2 as settlement at EOD time
+
+2. Merchant transfer
+Flow -> user initiate request -> PG --> IssuerBank --> PG (DB update)  --> merchant success response
+IssuerBank ==> userAccount1-x , bankPoolAccount+x --> Success payment to PG then PG to merchant
+Bank Settlement --> IssuerBank pays to PG's acquireBank at settlement time  (Add in PG pool account)
+Payout --> PG deduct fee charges, initiate payout request to merchant account (deduct from PG pool account)
+
+
+
+3. Wallet transfer
+wallet to wallet Transfer - debit from UserWallet A + Credit from UserWallet B ==> mark txn success
+Wallet to merchant - debit from UserA ==> mark txn success --> Settlement will happen later
+AddMoneyTowallet -> first Bank transfer happen --> after successful txn --> Update wallet balance as post action
+SendMoneyToBank/Merchant -> wallet-x --> handover to txn service for bank/external transfer
+
+
+
+
+
+
+

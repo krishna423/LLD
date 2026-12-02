@@ -1,10 +1,12 @@
-package BaseSkeletonForVirtualSystems;
+package BaseSkeletonForPaymentSystem;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class RazorPayPGSkeleton {
+
 
     // ==================================================
     // 1. ENUMS
@@ -48,6 +50,26 @@ public class RazorPayPGSkeleton {
         boolean canTransition(PaymentStatus current, PaymentStatus next);
         void transition(Payment payment, PaymentStatus next);
     }
+
+
+    // Background scheduler
+    interface ISettlementService {
+
+        List<Payment> findEligiblePayments(LocalDate businessDate);
+
+        // Calculate merchant-wise settlement amount
+        Settlement calculateSettlement(String merchantId, List<Payment> payments);
+
+        // Update settlement lifecycle
+        void transition(Settlement settlement, PaymentStatus next);
+
+
+    }
+    interface IPayoutService {
+        void transition(Payment payment, PaymentStatus next);
+    }
+
+
 
     // ==================================================
     // 6. MERCHANT SERVICE
@@ -700,6 +722,9 @@ public class RazorPayPGSkeleton {
             this.amount = request.amount;
             this.status = RefundStatus.CREATED;
         }
+    }
+
+    class Settlement {
     }
 
 

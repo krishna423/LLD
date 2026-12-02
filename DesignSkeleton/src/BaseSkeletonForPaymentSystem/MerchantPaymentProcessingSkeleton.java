@@ -1,10 +1,10 @@
-package BaseSkeletonForVirtualSystems;
+package BaseSkeletonForPaymentSystem;
 
 import java.util.Optional;
 
 public class MerchantPaymentProcessingSkeleton {
 
-//Flow client--> PaymentService -- PaymentProvider---DB
+//Flow client--> PaymentService -- PaymentProvider(different PG)---DB
 
     enum PaymentStatus { CREATED, INITIATED, SUCCESS, FAILED, REFUNDED }
     enum PaymentMethodType { UPI, CARD, NET_BANKING }
