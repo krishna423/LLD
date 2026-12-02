@@ -2,7 +2,7 @@ package BaseSkeletonForPaymentSystem;
 
 import java.util.Optional;
 
-public class MerchantPaymentProcessingSkeleton {
+public class Merchant_PG_IntegrationSkeleton {
 
 //Flow client--> PaymentService -- PaymentProvider(different PG)---DB
 
