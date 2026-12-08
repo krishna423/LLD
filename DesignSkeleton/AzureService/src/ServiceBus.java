@@ -23,7 +23,7 @@ public class ServiceBus {
 
 
 
-
+    //------Broker-----------------
     interface MessageBroker {
         void createTopic(String topicName);
         void createSubscription(String topicName, String subscriptionName);
@@ -35,29 +35,40 @@ public class ServiceBus {
         private Map<String, Topic> topicMap;
     }
 
+
+
+    //-----Publisher-------------------
     interface MessagePublisher {
         void publish(String topicName, Message message);
         //use MessageBroker
     }
 
+
+
+    //------Consumer-----------
+    //Subscriber
+    interface MessageConsumer {
+        //IQueueManager
+        //MessageHandler
+        //MessageSettlement
+        Optional<MessageDelivery> receive(String subscriptionName);
+        //Retry Logic-- After 5 retry push in DLQ
+        //mm.complete(MessageDelivery.lockToken())
+    }
+
+
     interface MessageHandler {
         void handle(Message message);
     }
 
+    //Ack
     interface MessageSettlement {
         void complete(String lockToken);
         void abandon(String lockToken);
         void deadLetter(String lockToken, String reason);
     }
 
-    interface MessageConsumer {
-        Optional<MessageDelivery> receive(String subscriptionName);
-        //IQueueManager
-        //MessageHandler
-        //MessageSettlement
-        //Retry Logic
-         //mm.complete(MessageDelivery.lockToken())
-    }
+
 
     static class MessageDelivery {
         private Message message;
