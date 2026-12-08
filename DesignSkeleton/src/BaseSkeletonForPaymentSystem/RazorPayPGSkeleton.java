@@ -23,43 +23,66 @@ public class RazorPayPGSkeleton {
     enum RefundStatus {
         CREATED, PROCESSING, SUCCESS, FAILED
     }
-    // ==================================================
-    // 3. PAYMENT PROCESSOR ABSTRACTION
-    // ==================================================
 
     interface IPaymentProcessor {
         PaymentResult processPayment(Payment payment);
         PaymentResult checkPaymentStatus(String providerReferenceId);
         RefundStatus refund(Payment payment, BigDecimal amount);
+        //Card, NetBanking, UPI, Wallet
     }
-
-    // ==================================================
-    // 5. PAYMENT PROCESSOR FACTORY
-    // ==================================================
 
     interface IPaymentProcessorFactory {
         IPaymentProcessor getProcessor(PaymentMethod method);
+        //List of PaymentProcessor
+    }
+
+     interface IPaymentOrchestrator {
+         //IPaymentProcessorFactory processorFactory;
+         //IPaymentRepository paymentRepository;
+         //IPaymentStateManager stateManager;
+         //ILedgerService ledgerService;
+         //IIdempotencyManager
+         //MerchantService
+         PaymentResponse process(Payment payment) ;
+         PaymentResponse getStatus(String id);
+    }
+
+    interface IPaymentService{
+        //IIdempotencyManager
+        //MerchantService
+        //IPaymentOrchestrator
+        //createPayment()
+        //GetStatus()
     }
 
 
-    // ==================================================
-    // 9. PAYMENT STATE MANAGER
-    // ==================================================
+
+    interface IIdempotencyManager {
+        Payment getExistingPayment(String merchantId, String idempotencyKey);
+        void register(String merchantId, String idempotencyKey, Payment payment);
+    }
+
+    interface IMerchantService {
+        boolean isValidMerchant(String merchantId);
+    }
 
     interface IPaymentStateManager {
         boolean canTransition(PaymentStatus current, PaymentStatus next);
         void transition(Payment payment, PaymentStatus next);
     }
 
+    interface ILedgerService {
+        void recordPayment(Payment payment);
+        void recordRefund(Refund refund);
+    }
+
+
 
     // Background scheduler
     interface ISettlementService {
-
         List<Payment> findEligiblePayments(LocalDate businessDate);
-
         // Calculate merchant-wise settlement amount
         Settlement calculateSettlement(String merchantId, List<Payment> payments);
-
         // Update settlement lifecycle
         void transition(Settlement settlement, PaymentStatus next);
 
@@ -70,32 +93,10 @@ public class RazorPayPGSkeleton {
     }
 
 
-
-    // ==================================================
-    // 6. MERCHANT SERVICE
-    // ==================================================
-
-    interface IMerchantService {
-        boolean isValidMerchant(String merchantId);
-    }
-
-    // ==================================================
-    // 7. PAYMENT REPOSITORY
-    // ==================================================
-
     interface IPaymentRepository {
         void save(Payment payment);
         Payment findById(String paymentId);
         void update(Payment payment);
-    }
-
-    // ==================================================
-    // 8. IDEMPOTENCY MANAGER
-    // ==================================================
-
-    interface IIdempotencyManager {
-        Payment getExistingPayment(String merchantId, String idempotencyKey);
-        void register(String merchantId, String idempotencyKey, Payment payment);
     }
 
 
@@ -151,10 +152,7 @@ public class RazorPayPGSkeleton {
     // 10. LEDGER SERVICE
     // ==================================================
 
-    interface ILedgerService {
-        void recordPayment(Payment payment);
-        void recordRefund(Refund refund);
-    }
+
 
     static class InMemoryLedgerService implements ILedgerService {
 

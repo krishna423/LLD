@@ -14,12 +14,19 @@ public class Merchant_PG_IntegrationSkeleton {
         PaymentResult charge(Payment payment);
         RefundResult refund(Payment payment, double amount);
         PaymentResult getPaymentStatus(String providerTransactionId);
+        //RazorPay, PaytmPG, StripePG
+    }
+
+    interface IPaymentProviderFactory {
+        IPaymentProvider getProvider(PaymentMethodType paymentMethodType);
     }
 
     interface PaymentService {
         PaymentResult processPayment(PaymentRequest request);
         RefundResult refund(String paymentId, double amount);
         Optional<Payment> getPayment(String paymentId);
+        //IPaymentProviderFactory
+        //IPaymentProvider
     }
 
     interface PaymentRepository {

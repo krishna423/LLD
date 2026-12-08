@@ -7,13 +7,42 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TicTocToeGamingBoard {
-    enum Symbol {
-        X, O, EMPTY
+    enum Symbol { X, O, EMPTY }
+
+    enum GameStatus {IN_PROGRESS, X_WON, O_WON, DRAW}
+
+
+    interface IBoard {
+        boolean isCellEmpty(int row, int col);
+        void move(Move move);
+        Symbol getCell(int row, int col);
+        boolean isFull();
+        void display();
+        //Symbol[][] grid
+        //MoveValidator
+        //WinningStrategy
     }
 
-    enum GameStatus {
-        IN_PROGRESS, X_WON, O_WON, DRAW
+    interface MoveValidator {
+        boolean isValidMove(IBoard iBoard, Move move);
     }
+
+    interface WinningStrategy {
+        GameStatus checkWinner(IBoard iBoard, Symbol symbol);
+    }
+
+     interface ITicTacToeGame {
+
+         //IBoard iBoard;
+         //List<Player> players;
+         //int currentPlayerIndex;
+         //MoveValidator moveValidator;
+         //WinningStrategy winningStrategy;
+         //GameStatus status;
+         //startGame()
+         //nextMove()
+     }
+
 
     @Getter
     @AllArgsConstructor
@@ -33,30 +62,10 @@ public class TicTocToeGamingBoard {
         private int col;
     }
 
-    interface Board {
-        boolean isCellEmpty(int row, int col);
-
-        void move(Move move);
-
-        Symbol getCell(int row, int col);
-
-        boolean isFull();
-
-        void display();
-    }
-
-    interface MoveValidator {
-        boolean isValidMove(Board board, Move move);
-    }
-
-    interface WinningStrategy {
-        GameStatus checkWinner(Board board, Symbol symbol);
-    }
-
 
 
     //---------------------------------Classess-------------------------------------------
-    static class TicTacToeBoard implements Board{
+    static class TicTacToeIBoard implements IBoard {
         // Initialize all cells to EMPTY
         private final Symbol[][] grid = new Symbol[3][3];
 
@@ -90,7 +99,7 @@ public class TicTocToeGamingBoard {
 
     static class TicTacToeMoveValidator implements MoveValidator {
 
-        public boolean isValidMove(Board board, Move move) {
+        public boolean isValidMove(IBoard iBoard, Move move) {
             // Check row and column boundaries
             // Check whether cell is empty
             return true;
@@ -99,7 +108,7 @@ public class TicTocToeGamingBoard {
 
     static class TicTacToeWinningStrategy implements WinningStrategy {
 
-        public GameStatus checkWinner(Board board, Symbol symbol) {
+        public GameStatus checkWinner(IBoard iBoard, Symbol symbol) {
             // Check 3 rows
             // Check 3 columns
             // Check 2 diagonals
@@ -113,7 +122,7 @@ public class TicTocToeGamingBoard {
 
      static class TicTacToeGame {
 
-        private Board board;
+        private IBoard iBoard;
         private List<Player> players;
         private int currentPlayerIndex;
         private MoveValidator moveValidator;
@@ -124,7 +133,7 @@ public class TicTocToeGamingBoard {
         public void start() {
 
             // 1. Initialize board
-            this.board = new TicTacToeBoard();
+            this.iBoard = new TicTacToeIBoard();
 
             // 2. Initialize players
             Player player1 = new Player("1", "Player 1", Symbol.X);
@@ -163,18 +172,18 @@ public class TicTocToeGamingBoard {
             }
 
             // 2. Validate move
-            if (!moveValidator.isValidMove(board, move)) {
+            if (!moveValidator.isValidMove(iBoard, move)) {
                 throw new IllegalArgumentException("Invalid move");
             }
 
             // 3. Execute move
-            board.move(move);
+            iBoard.move(move);
 
             // 4. Check winner
-            status = winningStrategy.checkWinner(board, currentPlayer.getSymbol());
+            status = winningStrategy.checkWinner(iBoard, currentPlayer.getSymbol());
 
             // 5. Check draw
-            if (status == GameStatus.IN_PROGRESS && board.isFull()) {
+            if (status == GameStatus.IN_PROGRESS && iBoard.isFull()) {
                 status = GameStatus.DRAW;
             }
 

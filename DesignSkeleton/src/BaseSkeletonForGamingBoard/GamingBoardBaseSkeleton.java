@@ -4,12 +4,39 @@ import java.util.List;
 
 
 public class GamingBoardBaseSkeleton {
-    enum Symbol {
-        X, O, EMPTY
+
+    // Board --> Dice  --> Player --> move --> winner
+
+    interface Board {
+        void move(Move move);
+        Symbol getCell(int row, int col);
+        void display();
+        //Symbol[][] grid
+        //MoveValidator
+        //WinningStrategy
     }
 
-    enum GameStatus {
-        IN_PROGRESS, X_WON, O_WON, DRAW
+    enum Symbol { X, O, EMPTY}
+    enum GameStatus {IN_PROGRESS, X_WON, O_WON, DRAW }
+
+    interface MoveValidator {
+        boolean isValidMove(Board board, Move move);
+    }
+
+    interface WinningStrategy {
+        GameStatus checkWinner(Board board, Symbol symbol);
+    }
+
+    interface IabcGame {
+
+        //IBoard iBoard;
+        //List<Player> players;
+        //int currentPlayerIndex;
+        //MoveValidator moveValidator;
+        //WinningStrategy winningStrategy;
+        //GameStatus status;
+        //startGame()
+        //nextMove()
     }
 
     class Player {
@@ -24,25 +51,6 @@ public class GamingBoardBaseSkeleton {
         private int col;
     }
 
-    interface Board {
-        boolean isCellEmpty(int row, int col);
-
-        void move(Move move);
-
-        Symbol getCell(int row, int col);
-
-        boolean isFull();
-
-        void display();
-    }
-
-    interface MoveValidator {
-        boolean isValidMove(Board board, Move move);
-    }
-
-    interface WinningStrategy {
-        GameStatus checkWinner(Board board, Symbol symbol);
-    }
 
     //---------------------------Driver class/ orchestrator -----------------------------------------------
 

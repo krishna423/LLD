@@ -24,22 +24,21 @@ public class BulkFileDownloaderUsingSasUrlSkeleton {
         SasToken refreshSASUrl(String folderPath);
     }
 
-    interface IBlobMetadataFetchService {
-        void startJob(ScheduledJob job, SasToken sasToken);
-    }
-
-    interface IDownloadWorker extends Runnable {
-        //run method
-        //download file one by one
-    }
 
     //Coordinate the complete operation
     interface IBlobDownloadSDK {
         DownloadResponse startDownload(DownloadRequest request);
-        //Get SAS URL -ISASTokenProvider
-        //Get Metadata - IBlobMetadataFetchService
-        //Push in Queue - IDownloadQueue
-        //Consume from queue and download blobs - IDownloadWorker
+            //Get SAS URL -ISASTokenProvider -ScheduledJob
+            //Get Metadata - IBlobMetadataFetchService --Looping -- create Tasks
+            //Update checkpoints
+            //Push tasks in Queue  - IDownloadQueue
+            //Consume tasks from queue and download blobs - IDownloadWorker
+    }
+
+    interface IBlobMetadataFetchService {
+        void startJob(ScheduledJob job, SasToken sasToken);
+        //Fetch dataData in paginationWay
+        //IBlobStorageClient
     }
 
     //Rest Call to Azure Blob Storage
@@ -48,23 +47,33 @@ public class BulkFileDownloaderUsingSasUrlSkeleton {
         void downloadBlob(SasToken sasToken, String blobName, String expectedETag, Path destination);
     }
 
+    interface ICheckpointManager {
+        boolean isDownloaded(String blobName, String etag);
+        void markCompleted(String blobName, String etag);
+        void markFailed(String blobName, String reason);
+    }
+
     interface IDownloadQueue {
         void submit(DownloadTask task) throws InterruptedException;
         DownloadTask take() throws InterruptedException;
         //Powered by blocking queue -- Input-output controlled
     }
 
-    interface ICheckpointManager {
-        boolean isDownloaded(String blobName, String etag);
-        void markCompleted(String blobName, String etag);
-        void markFailed(String blobName, String reason);
-
-    }
-
     interface IRetryPolicy {
         boolean shouldRetry(Exception exception, int attempt);
         long getRetryDelayMillis(int attempt);
     }
+
+    //File downloader
+    interface IDownloadWorker extends Runnable {
+        //run method --
+            //Consumer from queue
+            //Check dedupe
+            //processMethod
+                //download file one by one
+    }
+
+
 
     enum JobStatus {
         CREATED, RUNNING, COMPLETED, COMPLETED_WITH_ERRORS, FAILED, CANCELLED

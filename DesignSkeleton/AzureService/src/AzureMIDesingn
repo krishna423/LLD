@@ -1,0 +1,23 @@
+Identity -- Managed Identity (MI) → Service Principal
+
+Authentication -- Managed Identity endpoint → Entra ID → JWT
+
+Authorization --- Principal ID → RBAC role assignment → Target resource
+
+Term	                    Meaning
+MS EntraID (Azure AD)      	Microsoft's cloud identity provider. Previously Azure AD.
+Application / Client ID	    Unique identifier of an application registration.
+Service Principal	        Tenant-specific identity representing an application/workload in Entra ID.
+Security Principal	        General term for an identity that can receive permissions (user, group, service principal, etc.).
+Principal ID	            Unique Object ID of the Service Principal within the tenant.
+Managed Identity (MI)	    Azure-managed identity for authenticating Azure workloads without managing credentials.
+OAuth 2.0	                Authorization protocol used to obtain access tokens.
+RBAC	                    Role-Based Access Control; defines what an identity can access.
+IAM	Identity and Access Management; Azure's Access control (IAM) blade is where you manage role assignments.
+Scope / Audience	        Identifies the target resource for which an access token is requested.
+
+
+1. App Registration: Enable System-assigned MI on Azure → Service Principal in AD (Client ID + Principal ID).
+2. Token Acquisition: Application call MI endpoint → AD Infrastructure added secrets  → AD issues OAuth 2.0 access token (JWT).
+3. Resource-Side Validation: Application calls target resource with JWT → Resource validates JWT (signature, issuer, audience, expiry)
+→ Identifies Service Principal → Checks RBAC permissions at its side → Returns response (Allow/Deny).

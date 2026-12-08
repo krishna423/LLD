@@ -21,6 +21,7 @@ public class PackageManagerSkeleton {
         RegistryPackage getPackage(String packageName);
         Collection<RegistryPackage> getAllPackages();
 
+        //Map class to store values, rather than directly adding map here
         //Map<String, RegistryPackage> packages = new HashMap<>();
     }
 
@@ -30,6 +31,10 @@ public class PackageManagerSkeleton {
     }
 
     interface IDependencyGraphManager {
+
+        //Map class to store values, rather than directly adding map here
+        //Map<String, RegistryPackage> packages = new HashMap<>();
+
         // Dependency -> Parent package, those depend on it
         // Map<String, Set<String>> dependentsGraph = new HashMap<>();
         // springCore:6.1.1 --> [springBoot:3.6.1,springBoot:3.6.3]

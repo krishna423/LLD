@@ -190,7 +190,7 @@ public class OauthServiceSkeleton {
         Scope scope;
         Instant expiresAt;
         String AccessTokenJWT;
-        TokenStatus tokenStatus
+        TokenStatus tokenStatus;
     }
 
     static class TokenInfo {

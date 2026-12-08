@@ -41,6 +41,20 @@ public class WalletDesign {
         }
     }
 
+    // ---------------- WALLET SERVICE ----------------
+
+    interface IWalletService {
+
+        void credit(String userId, BigDecimal amount);
+        void debit(String userId, BigDecimal amount);
+        BigDecimal getBalance(String userId);
+        List<WalletTransactionDB> getHistory(String userId);
+        //@tranactional same as bank transfer
+        void transfer(String fromUser, String toUser, BigDecimal amount);
+        //Debit from fromUser --> Credit to toUser
+
+    }
+
     class WalletTransactionDB {
         String transactionId;
         String userId;
@@ -73,26 +87,10 @@ public class WalletDesign {
     }
 
 
-// ---------------- WALLET SERVICE ----------------
 
-    interface IWalletService {
-
-        void credit(String userId, BigDecimal amount);
-        void debit(String userId, BigDecimal amount);
-        BigDecimal getBalance(String userId);
-        List<WalletTransactionDB> getHistory(String userId);
-        //@tranactional same as bank transfer
-        void transfer(String fromUser, String toUser, BigDecimal amount);
-        //Debit from fromUser --> Credit to toUser
-
-    }
 
 
 // --------------------------------------wallet External Txn Manager ------------------------------------------------//
-
-
-
-
 
 
 
@@ -113,6 +111,19 @@ public class WalletDesign {
 
 // ---------------- Wallet External TRANSACTION ORCHESTRATOR ----------------
 
+
+
+    interface IWalletExTxnOrchestrator{
+         String addMoney(String userId, BigDecimal amount);
+         void transferWallet(String fromUser, String toUser, BigDecimal amount);
+         String payMerchant(String userId, String merchantId, BigDecimal amount);
+         String withdraw(String userId, String bankAccount, BigDecimal amount);
+         // IWalletService walletService;
+         // ITxnService paymentService;
+         // IWalletExTxnRepository txnOrchestratorRepository;
+    }
+
+
     interface IWalletExTxnRepository {
         void save(WalletExtTxnDb walletExtTxnDb);
     }
@@ -124,13 +135,6 @@ public class WalletDesign {
         String referenceId;
 
     }
-
-    interface IWalletExTxnOrchestrator{
-         String addMoney(String userId, BigDecimal amount);
-         void transferWallet(String fromUser, String toUser, BigDecimal amount);
-         String payMerchant(String userId, String merchantId, BigDecimal amount);
-         String withdraw(String userId, String bankAccount, BigDecimal amount);
-        }
 
     static class WalletExTxnOrchestrator implements IWalletExTxnOrchestrator{
 

@@ -25,10 +25,12 @@ public class JobSchedulerSkeleton {
     interface IJobQueue{
         void add(ScheduledJob scheduledJob);
         ScheduledJob pollDueJob();
+        //Queue to hold jobs
 
     }
 
     interface IJobExecuter{
+        //IJobQueue.pollDueJobs
         void execute(ScheduledJob scheduledJob);
         //FixedThreadPoolExecuter
     }
