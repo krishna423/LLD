@@ -1,4 +1,4 @@
-package BaseSkeletonForVirtualSystems;
+package BaseSkeletonForVirtualSystems.SchedulerType;
 
 import java.time.Instant;
 import java.util.*;

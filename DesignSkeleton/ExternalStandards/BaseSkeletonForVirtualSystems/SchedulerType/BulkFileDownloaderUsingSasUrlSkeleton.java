@@ -1,4 +1,4 @@
-package BaseSkeletonForVirtualSystems;
+package BaseSkeletonForVirtualSystems.SchedulerType;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
