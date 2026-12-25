@@ -124,8 +124,8 @@ public class RateLimiterSkeleton {
     //}
 
     //Token Bucket{
-        // requet <<--pop----Queue<<-----schedular--push token startTime
-        // queue pop - empty-- reject request
+        // Incoming request, <----pop token from Queue<<-----schedular--push token startTime
+        // If queue.pop()== empty --> reject request
         // Optimized
         // Window (lastRefilTime, tokenCOunt)
         // do count-- while using tokens
